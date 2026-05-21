@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arjeet Singh – Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --text: #1a1a18;
+      --muted: #6b6b65;
+      --accent: #2a5f8f;
+      --accent-light: #e8f0f8;
+      --border: #e2e0d8;
+      --tag-bg: #eef4fb;
+      --tag-text: #1d4a72;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 247, 244, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .nav-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    section {
+      padding: 5rem 2rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    section+section {
+      padding-top: 3rem;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 2rem;
+    }
+
+    #hero {
+      padding-top: 7rem;
+      padding-bottom: 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 100px;
+      width: fit-content;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4caf7d;
+      display: inline-block;
+    }
+
+    .hero-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 6vw, 4rem);
+      line-height: 1.1;
+      font-weight: 400;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 540px;
+      line-height: 1.8;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 20px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff !important;
+    }
+
+    .btn-primary:hover {
+      background: #1e4d75;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text) !important;
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface);
+      border-color: #bbb;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-top: 1rem;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-num {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.8rem;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+    }
+
+    .skill-card-title {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      transition: border-color 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: #b0c8e0;
+    }
+
+    .project-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    .project-link {
+      font-size: 0.8rem;
+      color: var(--accent) !important;
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 4px 10px;
+      border: 1px solid #b0c8e0;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .project-link:hover {
+      background: var(--accent-light);
+    }
+
+    .project-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .project-bullets li {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .project-bullets li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .achieve-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .achieve-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+
+    .achieve-icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .achieve-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .achieve-text strong {
+      color: var(--text);
+    }
+
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+    }
+
+    .edu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-inst {
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    .edu-year {
+      font-size: 0.85rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .edu-degree {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .edu-courses {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    #contact {
+      text-align: center;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .divider {
+      max-width: 860px;
+      margin: 0 auto;
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        padding: 0 1rem;
+      }
+
+      .nav-links {
+        gap: 1.2rem;
+      }
+
+      section {
+        padding: 3rem 1.25rem;
+      }
+
+      .hero-name {
+        font-size: 2.4rem;
+      }
+
+      .stats-row {
+        gap: 1.5rem;
+      }
+
+      .project-header {
+        flex-direction: column;
+      }
+
+      .edu-header {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a class="nav-name" href="#hero">Arjeet Singh</a>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#achievements">Awards</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <span class="hero-tag">Open to internships</span>
+    <h1 class="hero-name">Arjeet Singh</h1>
+    <p class="hero-sub">B.Tech CSE student at IIIT Manipur &middot; Full-stack developer &amp; ML researcher passionate
+      about building reliable systems and intelligent applications.</p>
+    <div class="hero-links">
+      <a class="btn btn-primary" href="mailto:arjeet008.gzp@gmail.com">Get in touch</a>
+      <a class="btn btn-outline" href="https://github.com/rajeetvk" target="_blank" rel="noopener noreferrer">GitHub
+        &#8599;</a>
+      <a class="btn btn-outline" href="https://leetcode.com/u/rajeetvk/" target="_blank"
+        rel="noopener noreferrer">LeetCode &#8599;</a>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item"><span class="stat-num">9.01</span><span class="stat-label">CGPA out of 10</span></div>
+      <div class="stat-item"><span class="stat-num">200+</span><span class="stat-label">LeetCode problems</span></div>
+      <div class="stat-item"><span class="stat-num">4</span><span class="stat-label">NPTEL Elite certifications</span>
+      </div>
+      <div class="stat-item"><span class="stat-num">Top 1%</span><span class="stat-label">Information Retrieval
+          (NPTEL)</span></div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="skills">
+    <p class="section-label">What I work with</p>
+    <h2>Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <p class="skill-card-title">Languages</p>
+        <div class="skill-tags">
+          <span class="tag">C</span><span class="tag">C++</span><span class="tag">JavaScript</span><span
+            class="tag">Python</span><span class="tag">MySQL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-card-title">Frameworks &amp; Tools</p>
+        <div class="skill-tags">
+          <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span
+            class="tag">HTML/CSS</span><span class="tag">Git/GitHub</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-card-title">Concepts</p>
+        <div class="skill-tags">
+          <span class="tag">DSA</span><span class="tag">OOP</span><span class="tag">REST APIs</span><span
+            class="tag">NLP</span><span class="tag">Machine Learning</span><span class="tag">XGBoost</span><span
+            class="tag">TDA</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-card-title">Coursework</p>
+        <div class="skill-tags">
+          <span class="tag">Operating Systems</span><span class="tag">DBMS</span><span class="tag">Compiler
+            Design</span><span class="tag">Computer Networks</span><span class="tag">Software Engineering</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="projects">
+    <p class="section-label">Things I've built</p>
+    <h2>Projects</h2>
+    <div class="projects-list">
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-title">Emotion Detection from Textual Data with Ambiguity Detection</span>
+          <a class="project-link"
+            href="https://github.com/rajeetvk/Emotion-Detection-from-Textual-Data-with-Ambiguity-Detection"
+            target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+        </div>
+        <ul class="project-bullets">
+          <li>NLP emotion classifier trained on 43,410 samples achieving 59% accuracy and 0.60 weighted F1-score across
+            28 emotion classes.</li>
+          <li>Feature fusion pipeline combining 768-dim semantic embeddings, 3,000 TF-IDF features, and TDA H0/H1
+            topological features.</li>
+          <li>Ambiguity detection via confidence gap threshold (&lt;0.30) and H1 loop counts (&#8805;14).</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag">Python</span><span class="tag">NLP</span><span class="tag">TF-IDF</span><span
+            class="tag">XGBoost</span><span class="tag">TDA</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-title">OS Scheduling Simulator</span>
+          <a class="project-link" href="https://github.com/rajeetvk/OS-scheduling-simulator" target="_blank"
+            rel="noopener noreferrer">GitHub &#8599;</a>
+        </div>
+        <ul class="project-bullets">
+          <li>CPU Scheduling Simulator implementing 6 algorithms (FCFS, SJF, SRTF, Round Robin, LJF, LRTF) in C++.</li>
+          <li>React (Vite) frontend with dynamic Gantt Chart visualisation; Node.js backend streams JSON results from
+            the C++ engine.</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag">C++</span><span class="tag">React</span><span class="tag">Node.js</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-title">Task Manager &mdash; Secure Full Stack Web App</span>
+          <a class="project-link" href="https://github.com/rajeetvk/task-manager-fullstack" target="_blank"
+            rel="noopener noreferrer">GitHub &#8599;</a>
+        </div>
+        <ul class="project-bullets">
+          <li>Secure task management system with per-user isolation, bcrypt hashing, and JWT-based authentication.</li>
+          <li>RESTful APIs for full CRUD operations backed by MySQL with async/await for non-blocking performance.</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">MySQL</span><span
+            class="tag">React</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-title">Assignment Problem Solver &mdash; Hungarian Algorithm</span>
+          <a class="project-link" href="https://github.com/rajeetvk/Hungarian-Algorithm-for-cost-minimisation"
+            target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+        </div>
+        <ul class="project-bullets">
+          <li>Hungarian Algorithm for optimal worker-job assignment via row/column reduction and zero-covering steps.
+          </li>
+          <li>Combinatorial optimisation with O(n&#179;) time complexity analysis.</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag">C++</span><span class="tag">Algorithms</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="achievements">
+    <p class="section-label">Recognition</p>
+    <h2>Achievements &amp; Certifications</h2>
+    <div class="achieve-list">
+      <div class="achieve-item">
+        <span class="achieve-icon">&#127947;</span>
+        <p class="achieve-text"><strong>NPTEL &ndash; Elite + Gold</strong> &middot; Introduction to Information
+          Retrieval <strong>(96%, Top 1%)</strong></p>
+      </div>
+      <div class="achieve-item">
+        <span class="achieve-icon">&#127947;</span>
+        <p class="achieve-text"><strong>NPTEL &ndash; Elite + Gold</strong> &middot; Business Intelligence &amp;
+          Analytics <strong>(90%)</strong></p>
+      </div>
+      <div class="achieve-item">
+        <span class="achieve-icon">&#129352;</span>
+        <p class="achieve-text"><strong>NPTEL &ndash; Elite + Silver</strong> &middot; Blockchain and its Applications
+          <strong>(83%, Top 2%)</strong></p>
+      </div>
+      <div class="achieve-item">
+        <span class="achieve-icon">&#129352;</span>
+        <p class="achieve-text"><strong>NPTEL &ndash; Elite + Silver</strong> &middot; Getting Started with Competitive
+          Programming <strong>(75%)</strong></p>
+      </div>
+      <div class="achieve-item">
+        <span class="achieve-icon">&#128187;</span>
+        <p class="achieve-text"><strong>200+ DSA problems</strong> solved on LeetCode &middot; strong in Arrays,
+          Strings, Recursion, Stacks, Queues, Linked Lists, and Trees.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="education">
+    <p class="section-label">Background</p>
+    <h2>Education</h2>
+    <div class="edu-card">
+      <div class="edu-header">
+        <span class="edu-inst">Indian Institute of Information Technology, Manipur</span>
+        <span class="edu-year">2023 &ndash; 2027</span>
+      </div>
+      <p class="edu-degree">B.Tech in Computer Science and Engineering &nbsp;&middot;&nbsp; <strong>CGPA: 9.01 /
+          10</strong></p>
+      <div class="edu-courses">
+        <span class="tag">Data Structures &amp; Algorithms</span><span class="tag">Operating Systems</span><span
+          class="tag">DBMS</span><span class="tag">OOP</span><span class="tag">Software Engineering</span><span
+          class="tag">Computer Networks</span><span class="tag">Compiler Design</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="contact">
+    <p class="section-label">Say hello</p>
+    <h2>Get in Touch</h2>
+    <p style="color: var(--muted); max-width: 420px; margin: 0 auto 0.5rem;">Open to internship opportunities in
+      software engineering and ML. Feel free to reach out!</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:arjeet008.gzp@gmail.com">arjeet008.gzp@gmail.com</a>
+      <a class="btn btn-outline" href="https://github.com/rajeetvk" target="_blank" rel="noopener noreferrer">GitHub
+        &#8599;</a>
+      <a class="btn btn-outline" href="https://leetcode.com/u/rajeetvk/" target="_blank"
+        rel="noopener noreferrer">LeetCode &#8599;</a>
+    </div>
+    <p style="margin-top: 1.25rem; color: var(--muted); font-size: 0.85rem;">&#128205; Imphal, India
+      &nbsp;&middot;&nbsp; +91-9696356774</p>
+  </section>
+
+  <footer>Built by Arjeet Singh &middot; 2025</footer>
+
+</body>
+
+</html>
