@@ -1,687 +1,823 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arjeet Singh – Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap"
-    rel="stylesheet">
-  <style>
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --bg: #f8f7f4;
-      --surface: #ffffff;
-      --text: #1a1a18;
-      --muted: #6b6b65;
-      --accent: #2a5f8f;
-      --accent-light: #e8f0f8;
-      --border: #e2e0d8;
-      --tag-bg: #eef4fb;
-      --tag-text: #1d4a72;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(248, 247, 244, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 56px;
-    }
-
-    .nav-name {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.15rem;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.875rem;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
-    section {
-      padding: 5rem 2rem;
-      max-width: 860px;
-      margin: 0 auto;
-    }
-
-    section+section {
-      padding-top: 3rem;
-    }
-
-    .section-label {
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-    }
-
-    h2 {
-      font-family: 'DM Serif Display', serif;
-      font-size: 2rem;
-      font-weight: 400;
-      color: var(--text);
-      margin-bottom: 2rem;
-    }
-
-    #hero {
-      padding-top: 7rem;
-      padding-bottom: 5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--tag-bg);
-      color: var(--tag-text);
-      font-size: 0.8rem;
-      padding: 4px 12px;
-      border-radius: 100px;
-      width: fit-content;
-    }
-
-    .hero-tag::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #4caf7d;
-      display: inline-block;
-    }
-
-    .hero-name {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2.8rem, 6vw, 4rem);
-      line-height: 1.1;
-      font-weight: 400;
-    }
-
-    .hero-sub {
-      font-size: 1.05rem;
-      color: var(--muted);
-      max-width: 540px;
-      line-height: 1.8;
-    }
-
-    .hero-links {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-top: 0.5rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 20px;
-      border-radius: 6px;
-      font-size: 0.875rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: all 0.2s;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff !important;
-    }
-
-    .btn-primary:hover {
-      background: #1e4d75;
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text) !important;
-      border: 1px solid var(--border);
-    }
-
-    .btn-outline:hover {
-      background: var(--surface);
-      border-color: #bbb;
-    }
-
-    .stats-row {
-      display: flex;
-      gap: 2.5rem;
-      flex-wrap: wrap;
-      padding: 2rem 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      margin-top: 1rem;
-    }
-
-    .stat-item {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .stat-num {
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 1.8rem;
-      color: var(--accent);
-    }
-
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-    }
-
-    .skill-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem 1.4rem;
-    }
-
-    .skill-card-title {
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
-    }
-
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .tag {
-      background: var(--tag-bg);
-      color: var(--tag-text);
-      font-size: 0.8rem;
-      padding: 3px 10px;
-      border-radius: 100px;
-    }
-
-    .projects-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem 1.75rem;
-      transition: border-color 0.2s;
-    }
-
-    .project-card:hover {
-      border-color: #b0c8e0;
-    }
-
-    .project-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .project-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.15rem;
-      font-weight: 400;
-      color: var(--text);
-    }
-
-    .project-link {
-      font-size: 0.8rem;
-      color: var(--accent) !important;
-      text-decoration: none;
-      white-space: nowrap;
-      padding: 4px 10px;
-      border: 1px solid #b0c8e0;
-      border-radius: 5px;
-      flex-shrink: 0;
-    }
-
-    .project-link:hover {
-      background: var(--accent-light);
-    }
-
-    .project-bullets {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 1rem;
-    }
-
-    .project-bullets li {
-      font-size: 0.88rem;
-      color: var(--muted);
-      padding-left: 1rem;
-      position: relative;
-    }
-
-    .project-bullets li::before {
-      content: '–';
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-    }
-
-    .project-stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .achieve-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .achieve-item {
-      display: flex;
-      gap: 1rem;
-      align-items: flex-start;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem 1.25rem;
-    }
-
-    .achieve-icon {
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
-
-    .achieve-text {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .achieve-text strong {
-      color: var(--text);
-    }
-
-    .edu-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem 1.75rem;
-    }
-
-    .edu-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .edu-inst {
-      font-weight: 500;
-      font-size: 1rem;
-    }
-
-    .edu-year {
-      font-size: 0.85rem;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .edu-degree {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 0.75rem;
-    }
-
-    .edu-courses {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    #contact {
-      text-align: center;
-    }
-
-    .contact-links {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 1.5rem;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .divider {
-      max-width: 860px;
-      margin: 0 auto;
-      border: none;
-      border-top: 1px solid var(--border);
-    }
-
-    @media (max-width: 600px) {
-      nav {
-        padding: 0 1rem;
-      }
-
-      .nav-links {
-        gap: 1.2rem;
-      }
-
-      section {
-        padding: 3rem 1.25rem;
-      }
-
-      .hero-name {
-        font-size: 2.4rem;
-      }
-
-      .stats-row {
-        gap: 1.5rem;
-      }
-
-      .project-header {
-        flex-direction: column;
-      }
-
-      .edu-header {
-        flex-direction: column;
-      }
-    }
-  </style>
+  <title>Arjeet Singh | Software Engineer &amp; Systems Architect – Portfolio &amp; CV</title>
+  <meta name="description" content="Official portfolio and curriculum vitae of Arjeet Singh, B.Tech CSE student at IIIT Manipur (CGPA 9.03). Specializing in backend systems architecture (C++, Node.js, TCP/IP), database engines, and full-stack development.">
+  <meta name="author" content="Arjeet Singh">
+  <meta name="keywords" content="Arjeet Singh, Software Engineer, Systems Architecture, C++, Node.js, React, Redis, Database Engine, IIIT Manipur, Full-Stack Developer, LeetCode, Portfolio, Resume">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <nav>
-    <a class="nav-name" href="#hero">Arjeet Singh</a>
-    <ul class="nav-links">
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#achievements">Awards</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+  <!-- Ambient Background Glowing Spheres -->
+  <div class="ambient-background" aria-hidden="true">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+  </div>
 
-  <section id="hero">
-    <span class="hero-tag">Open to internships</span>
-    <h1 class="hero-name">Arjeet Singh</h1>
-    <p class="hero-sub">B.Tech CSE student at IIIT Manipur &middot; Full-stack developer &amp; ML researcher passionate
-      about building reliable systems and intelligent applications.</p>
-    <div class="hero-links">
-      <a class="btn btn-primary" href="mailto:arjeet008.gzp@gmail.com">Get in touch</a>
-      <a class="btn btn-outline" href="https://github.com/rajeetvk" target="_blank" rel="noopener noreferrer">GitHub
-        &#8599;</a>
-      <a class="btn btn-outline" href="https://leetcode.com/u/rajeetvk/" target="_blank"
-        rel="noopener noreferrer">LeetCode &#8599;</a>
-    </div>
-    <div class="stats-row">
-      <div class="stat-item"><span class="stat-num">9.01</span><span class="stat-label">CGPA out of 10</span></div>
-      <div class="stat-item"><span class="stat-num">200+</span><span class="stat-label">LeetCode problems</span></div>
-      <div class="stat-item"><span class="stat-num">4</span><span class="stat-label">NPTEL Elite certifications</span>
-      </div>
-      <div class="stat-item"><span class="stat-num">Top 1%</span><span class="stat-label">Information Retrieval
-          (NPTEL)</span></div>
-    </div>
-  </section>
+  <!-- Header / Navigation Bar -->
+  <header class="header" id="header">
+    <div class="container navbar">
+      <a href="#about" class="brand-link" aria-label="Arjeet Singh - Back to Home">
+        <div class="brand-symbol">AS</div>
+        <span>Arjeet Singh</span>
+      </a>
 
-  <hr class="divider">
-
-  <section id="skills">
-    <p class="section-label">What I work with</p>
-    <h2>Technical Skills</h2>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <p class="skill-card-title">Languages</p>
-        <div class="skill-tags">
-          <span class="tag">C</span><span class="tag">C++</span><span class="tag">JavaScript</span><span
-            class="tag">Python</span><span class="tag">MySQL</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <p class="skill-card-title">Frameworks &amp; Tools</p>
-        <div class="skill-tags">
-          <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span
-            class="tag">HTML/CSS</span><span class="tag">Git/GitHub</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <p class="skill-card-title">Concepts</p>
-        <div class="skill-tags">
-          <span class="tag">DSA</span><span class="tag">OOP</span><span class="tag">REST APIs</span><span
-            class="tag">NLP</span><span class="tag">Machine Learning</span><span class="tag">XGBoost</span><span
-            class="tag">TDA</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <p class="skill-card-title">Coursework</p>
-        <div class="skill-tags">
-          <span class="tag">Operating Systems</span><span class="tag">DBMS</span><span class="tag">Compiler
-            Design</span><span class="tag">Computer Networks</span><span class="tag">Software Engineering</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="divider">
-
-  <section id="projects">
-    <p class="section-label">Things I've built</p>
-    <h2>Projects</h2>
-    <div class="projects-list">
-
-      <div class="project-card">
-        <div class="project-header">
-          <span class="project-title">Emotion Detection from Textual Data with Ambiguity Detection</span>
-          <a class="project-link"
-            href="https://github.com/rajeetvk/Emotion-Detection-from-Textual-Data-with-Ambiguity-Detection"
-            target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
-        </div>
-        <ul class="project-bullets">
-          <li>NLP emotion classifier trained on 43,410 samples achieving 59% accuracy and 0.60 weighted F1-score across
-            28 emotion classes.</li>
-          <li>Feature fusion pipeline combining 768-dim semantic embeddings, 3,000 TF-IDF features, and TDA H0/H1
-            topological features.</li>
-          <li>Ambiguity detection via confidence gap threshold (&lt;0.30) and H1 loop counts (&#8805;14).</li>
+      <nav aria-label="Main navigation">
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#about" class="nav-link active">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#achievements" class="nav-link">Achievements</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#resume" class="nav-link">Resume PDF</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
-        <div class="project-stack">
-          <span class="tag">Python</span><span class="tag">NLP</span><span class="tag">TF-IDF</span><span
-            class="tag">XGBoost</span><span class="tag">TDA</span>
-        </div>
-      </div>
+      </nav>
 
-      <div class="project-card">
-        <div class="project-header">
-          <span class="project-title">OS Scheduling Simulator</span>
-          <a class="project-link" href="https://github.com/rajeetvk/OS-scheduling-simulator" target="_blank"
-            rel="noopener noreferrer">GitHub &#8599;</a>
-        </div>
-        <ul class="project-bullets">
-          <li>CPU Scheduling Simulator implementing 6 algorithms (FCFS, SJF, SRTF, Round Robin, LJF, LRTF) in C++.</li>
-          <li>React (Vite) frontend with dynamic Gantt Chart visualisation; Node.js backend streams JSON results from
-            the C++ engine.</li>
-        </ul>
-        <div class="project-stack">
-          <span class="tag">C++</span><span class="tag">React</span><span class="tag">Node.js</span>
-        </div>
-      </div>
+      <div class="nav-actions">
+        <!-- LinkedIn Profile Button -->
+        <a href="https://www.linkedin.com/in/arjeet-singh-2470a8344" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="LinkedIn Profile" title="LinkedIn Profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+        </a>
 
-      <div class="project-card">
-        <div class="project-header">
-          <span class="project-title">Task Manager &mdash; Secure Full Stack Web App</span>
-          <a class="project-link" href="https://github.com/rajeetvk/task-manager-fullstack" target="_blank"
-            rel="noopener noreferrer">GitHub &#8599;</a>
-        </div>
-        <ul class="project-bullets">
-          <li>Secure task management system with per-user isolation, bcrypt hashing, and JWT-based authentication.</li>
-          <li>RESTful APIs for full CRUD operations backed by MySQL with async/await for non-blocking performance.</li>
-        </ul>
-        <div class="project-stack">
-          <span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">MySQL</span><span
-            class="tag">React</span>
-        </div>
-      </div>
+        <!-- GitHub Profile Button -->
+        <a href="https://github.com/rajeetvk" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="GitHub Profile" title="GitHub Profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+          </svg>
+        </a>
 
-      <div class="project-card">
-        <div class="project-header">
-          <span class="project-title">Assignment Problem Solver &mdash; Hungarian Algorithm</span>
-          <a class="project-link" href="https://github.com/rajeetvk/Hungarian-Algorithm-for-cost-minimisation"
-            target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
-        </div>
-        <ul class="project-bullets">
-          <li>Hungarian Algorithm for optimal worker-job assignment via row/column reduction and zero-covering steps.
-          </li>
-          <li>Combinatorial optimisation with O(n&#179;) time complexity analysis.</li>
-        </ul>
-        <div class="project-stack">
-          <span class="tag">C++</span><span class="tag">Algorithms</span>
-        </div>
-      </div>
+        <!-- LeetCode Profile Button -->
+        <a href="https://leetcode.com/u/rajeetvk/" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="LeetCode Profile" title="LeetCode Profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </a>
 
-    </div>
-  </section>
+        <!-- Download CV Button in Header -->
+        <a href="cv.pdf" download="Arjeet_Singh_CV.pdf" class="btn btn-outline" style="padding: 0.5rem 0.95rem; font-size: 0.8rem;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>CV PDF</span>
+        </a>
 
-  <hr class="divider">
-
-  <section id="achievements">
-    <p class="section-label">Recognition</p>
-    <h2>Achievements &amp; Certifications</h2>
-    <div class="achieve-list">
-      <div class="achieve-item">
-        <span class="achieve-icon">&#127947;</span>
-        <p class="achieve-text"><strong>NPTEL &ndash; Elite + Gold</strong> &middot; Introduction to Information
-          Retrieval <strong>(96%, Top 1%)</strong></p>
-      </div>
-      <div class="achieve-item">
-        <span class="achieve-icon">&#127947;</span>
-        <p class="achieve-text"><strong>NPTEL &ndash; Elite + Gold</strong> &middot; Business Intelligence &amp;
-          Analytics <strong>(90%)</strong></p>
-      </div>
-      <div class="achieve-item">
-        <span class="achieve-icon">&#129352;</span>
-        <p class="achieve-text"><strong>NPTEL &ndash; Elite + Silver</strong> &middot; Blockchain and its Applications
-          <strong>(83%, Top 2%)</strong></p>
-      </div>
-      <div class="achieve-item">
-        <span class="achieve-icon">&#129352;</span>
-        <p class="achieve-text"><strong>NPTEL &ndash; Elite + Silver</strong> &middot; Getting Started with Competitive
-          Programming <strong>(75%)</strong></p>
-      </div>
-      <div class="achieve-item">
-        <span class="achieve-icon">&#128187;</span>
-        <p class="achieve-text"><strong>200+ DSA problems</strong> solved on LeetCode &middot; strong in Arrays,
-          Strings, Recursion, Stacks, Queues, Linked Lists, and Trees.</p>
+        <!-- Mobile Navigation Hamburger Button -->
+        <button class="mobile-toggle" id="mobile-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
       </div>
     </div>
-  </section>
+  </header>
 
-  <hr class="divider">
+  <!-- Main Application Container -->
+  <main>
+    <!-- Hero / About Section -->
+    <section id="about" class="hero-section container">
+      <div class="hero-content reveal">
+        <div class="hero-badges">
+          <div class="badge-pill status-online">
+            <span class="status-dot"></span> Open to Software Engineering Internships
+          </div>
+          <div class="badge-pill">
+            B.Tech CSE &middot; CGPA 9.03 / 10
+          </div>
+        </div>
 
-  <section id="education">
-    <p class="section-label">Background</p>
-    <h2>Education</h2>
-    <div class="edu-card">
-      <div class="edu-header">
-        <span class="edu-inst">Indian Institute of Information Technology, Manipur</span>
-        <span class="edu-year">2023 &ndash; 2027</span>
+        <h1 class="hero-title" id="hero-title">Arjeet Singh</h1>
+        <div class="hero-subtitle">
+          Software Engineer &amp; <span class="text-gradient">Backend Systems Architect</span>
+        </div>
+
+        <p class="hero-description">
+          Third-year B.Tech Computer Science and Engineering student at <strong>IIIT Manipur</strong> (CGPA <strong>9.03</strong>) seeking software engineering internships. Experienced in designing high-performance backend systems architecture (C++, Node.js, TCP/IP) and scalable full-stack applications (React, Express, PostgreSQL, Redis). Strong algorithmic problem-solver with <strong>200+ LeetCode solutions</strong> and multiple <strong>NPTEL Elite certifications</strong>.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span>Contact Me</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/arjeet-singh-2470a8344" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <a href="https://github.com/rajeetvk" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <a href="https://leetcode.com/u/rajeetvk/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+            <span>LeetCode</span>
+          </a>
+
+          <a href="#resume" class="btn btn-outline">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span>Resume PDF</span>
+          </a>
+        </div>
+
+        <!-- Key Metrics / Stats Row -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">9.03</div>
+            <div class="stat-label">B.Tech CSE CGPA / 10</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-value">200+</div>
+            <div class="stat-label">LeetCode DSA Solutions</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-value">Top 1%</div>
+            <div class="stat-label">NPTEL Information Retrieval</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-value">4x</div>
+            <div class="stat-label">NPTEL Elite Certifications</div>
+          </div>
+        </div>
       </div>
-      <p class="edu-degree">B.Tech in Computer Science and Engineering &nbsp;&middot;&nbsp; <strong>CGPA: 9.01 /
-          10</strong></p>
-      <div class="edu-courses">
-        <span class="tag">Data Structures &amp; Algorithms</span><span class="tag">Operating Systems</span><span
-          class="tag">DBMS</span><span class="tag">OOP</span><span class="tag">Software Engineering</span><span
-          class="tag">Computer Networks</span><span class="tag">Compiler Design</span>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills" class="section-padding container">
+      <div class="section-header reveal">
+        <span class="section-tag">Technical Arsenal</span>
+        <h2 class="section-title">Technical Skills</h2>
+        <p class="section-subtitle">Core proficiency across backend systems engineering, full-stack frameworks, database architecture, and computer science fundamentals.</p>
+      </div>
+
+      <div class="skills-grid">
+        <!-- 1. Languages -->
+        <div class="skill-category-card glass-panel reveal">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3 class="skill-category-title">Programming Languages</h3>
+          </div>
+          <div class="skill-tags-wrapper">
+            <span class="skill-pill">C++</span>
+            <span class="skill-pill">C</span>
+            <span class="skill-pill">JavaScript (ES6+)</span>
+            <span class="skill-pill">Python</span>
+          </div>
+        </div>
+
+        <!-- 2. Web Technologies -->
+        <div class="skill-category-card glass-panel reveal">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </div>
+            <h3 class="skill-category-title">Web Technologies</h3>
+          </div>
+          <div class="skill-tags-wrapper">
+            <span class="skill-pill">HTML5 &amp; CSS3</span>
+            <span class="skill-pill">React</span>
+            <span class="skill-pill">Node.js</span>
+            <span class="skill-pill">Express.js</span>
+            <span class="skill-pill">RESTful APIs</span>
+            <span class="skill-pill">WebSockets</span>
+          </div>
+        </div>
+
+        <!-- 3. Systems & Architecture -->
+        <div class="skill-category-card glass-panel reveal">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <line x1="9" y1="1" x2="9" y2="4"></line>
+                <line x1="15" y1="1" x2="15" y2="4"></line>
+                <line x1="9" y1="20" x2="9" y2="23"></line>
+                <line x1="15" y1="20" x2="15" y2="23"></line>
+                <line x1="20" y1="9" x2="23" y2="9"></line>
+                <line x1="20" y1="14" x2="23" y2="14"></line>
+                <line x1="1" y1="9" x2="4" y2="9"></line>
+                <line x1="1" y1="14" x2="4" y2="14"></line>
+              </svg>
+            </div>
+            <h3 class="skill-category-title">Systems &amp; Architecture</h3>
+          </div>
+          <div class="skill-tags-wrapper">
+            <span class="skill-pill">TCP/IP Networking</span>
+            <span class="skill-pill">Event Loops</span>
+            <span class="skill-pill">Write-Ahead Logging (AOF)</span>
+            <span class="skill-pill">LRU Caching</span>
+            <span class="skill-pill">MVC Pattern</span>
+            <span class="skill-pill">Binary RESP Parsing</span>
+          </div>
+        </div>
+
+        <!-- 4. Databases & Tools -->
+        <div class="skill-category-card glass-panel reveal">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              </svg>
+            </div>
+            <h3 class="skill-category-title">Databases &amp; DevOps</h3>
+          </div>
+          <div class="skill-tags-wrapper">
+            <span class="skill-pill">PostgreSQL</span>
+            <span class="skill-pill">Redis</span>
+            <span class="skill-pill">MySQL</span>
+            <span class="skill-pill">Docker</span>
+            <span class="skill-pill">Render</span>
+            <span class="skill-pill">BullMQ</span>
+            <span class="skill-pill">Git / GitHub</span>
+            <span class="skill-pill">Postman</span>
+            <span class="skill-pill">Antigravity AI</span>
+          </div>
+        </div>
+
+        <!-- 5. Coursework -->
+        <div class="skill-category-card glass-panel reveal">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <h3 class="skill-category-title">Relevant Coursework</h3>
+          </div>
+          <div class="skill-tags-wrapper">
+            <span class="skill-pill">Data Structures &amp; Algorithms</span>
+            <span class="skill-pill">Operating Systems</span>
+            <span class="skill-pill">DBMS</span>
+            <span class="skill-pill">Object-Oriented Programming</span>
+            <span class="skill-pill">Software Engineering</span>
+            <span class="skill-pill">Computer Networks</span>
+            <span class="skill-pill">Compiler Design</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="section-padding container">
+      <div class="section-header reveal">
+        <span class="section-tag">Systems &amp; Applications</span>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-subtitle">Production-ready systems engineering projects, custom database engines, distributed real-time messaging, and low-latency algorithmic engines.</p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1: FlashDb -->
+        <article class="project-card glass-panel reveal">
+          <div class="project-header">
+            <div class="project-title-area">
+              <span class="project-category">Systems Architecture &middot; Custom Database Engine</span>
+              <h3 class="project-title">FlashDb: High-Performance Database Engine</h3>
+            </div>
+
+            <a href="https://github.com/rajeetvk/FlashDb" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="FlashDb GitHub Repository">
+              <span>GitHub</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <ul class="project-bullets">
+            <li class="project-bullet-item">
+              Engineered a custom in-memory key-value database engine, replicating <strong>Redis architecture</strong> with a raw TCP server and binary-safe RESP parser.
+            </li>
+            <li class="project-bullet-item">
+              Achieved strict <strong>O(1) time complexity</strong> for all core operations by fusing a Hash Map with a Doubly Linked List for LRU cache eviction.
+            </li>
+            <li class="project-bullet-item">
+              Implemented Lazy Expiration (TTL) via Unix timestamps and a <strong>Write-Ahead Logging (AOF)</strong> persistence layer for <strong>100% data recovery</strong> upon server crash.
+            </li>
+          </ul>
+
+          <div class="project-tech-stack">
+            <span class="tech-tag">C++</span>
+            <span class="tech-tag">TCP Sockets</span>
+            <span class="tech-tag">RESP Parser</span>
+            <span class="tech-tag">Hash Maps</span>
+            <span class="tech-tag">Doubly Linked List</span>
+            <span class="tech-tag">AOF Logging</span>
+          </div>
+        </article>
+
+        <!-- Project 2: Nexus Real-Time Chat Application -->
+        <article class="project-card glass-panel reveal">
+          <div class="project-header">
+            <div class="project-title-area">
+              <span class="project-category">Full-Stack Development &middot; Real-Time Communication</span>
+              <h3 class="project-title">Nexus Real-Time Chat Application</h3>
+            </div>
+
+            <a href="https://github.com/rajeetvk/realtime_chat" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="Nexus Chat GitHub Repository">
+              <span>GitHub</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <ul class="project-bullets">
+            <li class="project-bullet-item">
+              Engineered a highly-concurrent Node.js backend with Socket.io and Serverless PostgreSQL, isolating network traffic via Socket Rooms to implement secure global and private direct messaging.
+            </li>
+            <li class="project-bullet-item">
+              Secured WebSockets using custom <strong>JWT handshake validation</strong> and optimized state management by utilizing in-memory Maps, achieving <strong>O(1) time complexity</strong> for active user tracking.
+            </li>
+          </ul>
+
+          <div class="project-tech-stack">
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">Socket.io</span>
+            <span class="tech-tag">Serverless PostgreSQL</span>
+            <span class="tech-tag">JWT</span>
+            <span class="tech-tag">In-Memory Maps</span>
+          </div>
+        </article>
+
+        <!-- Project 3: Job Alert Platform -->
+        <article class="project-card glass-panel reveal">
+          <div class="project-header">
+            <div class="project-title-area">
+              <span class="project-category">Distributed Backend &middot; Asynchronous Queue Processing</span>
+              <h3 class="project-title">Job Alert Platform – Automated Notification System</h3>
+            </div>
+
+            <a href="https://github.com/rajeetvk/job-observer-api" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="Job Alert Platform GitHub Repository">
+              <span>GitHub</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <ul class="project-bullets">
+            <li class="project-bullet-item">
+              Engineered a scalable MVC backend to scrape <strong>20 jobs/min</strong>, triggering email notifications via a Redis-backed BullMQ queue to reduce main-thread blocking by <strong>100%</strong>.
+            </li>
+            <li class="project-bullet-item">
+              Implemented stateless JWT authentication with secure password resets, and containerized the full-stack application via <strong>Docker</strong> for 24/7 deployment on Render.
+            </li>
+          </ul>
+
+          <div class="project-tech-stack">
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">PostgreSQL</span>
+            <span class="tech-tag">Redis</span>
+            <span class="tech-tag">BullMQ</span>
+            <span class="tech-tag">Docker</span>
+            <span class="tech-tag">Render</span>
+          </div>
+        </article>
+
+        <!-- Project 4: OS Scheduling Simulator -->
+        <article class="project-card glass-panel reveal">
+          <div class="project-header">
+            <div class="project-title-area">
+              <span class="project-category">Operating Systems &middot; Algorithmic Simulation</span>
+              <h3 class="project-title">OS Scheduling Simulator</h3>
+            </div>
+
+            <a href="https://github.com/rajeetvk/OS-scheduling-simulator" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="OS Scheduling Simulator GitHub Repository">
+              <span>GitHub</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <ul class="project-bullets">
+            <li class="project-bullet-item">
+              Built a native C++ scheduling engine that reduced computation time by <strong>&sim;65%</strong>, implementing <strong>6 CPU algorithms</strong> (FCFS, SJF, Round Robin, etc.) with dynamic metric computation.
+            </li>
+            <li class="project-bullet-item">
+              Developed a React/Node.js full-stack interface to render interactive Gantt Charts and visualize CPU utilization metrics.
+            </li>
+          </ul>
+
+          <div class="project-tech-stack">
+            <span class="tech-tag">C++</span>
+            <span class="tech-tag">React (Vite)</span>
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">Algorithmic Simulation</span>
+            <span class="tech-tag">Gantt Charts</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Achievements & Certifications Section -->
+    <section id="achievements" class="section-padding container">
+      <div class="section-header reveal">
+        <span class="section-tag">Recognition &amp; Honors</span>
+        <h2 class="section-title">Achievements &amp; Certifications</h2>
+        <p class="section-subtitle">National-level NPTEL certifications, competitive programming statistics, and academic excellence awards.</p>
+      </div>
+
+      <div class="achievements-grid">
+        <!-- 1. NPTEL Elite + Gold Information Retrieval -->
+        <div class="achievement-card glass-panel reveal">
+          <div class="achievement-icon-wrapper gold">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="7"></circle>
+              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+            </svg>
+          </div>
+          <div class="achievement-content">
+            <h3 class="achievement-title">NPTEL – Elite + Gold Certificate</h3>
+            <p class="achievement-description">
+              Introduction to Information Retrieval (<strong>96%, Top 1%</strong>) and Business Intelligence &amp; Analytics (<strong>90%</strong>).
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. NPTEL Elite + Silver -->
+        <div class="achievement-card glass-panel reveal">
+          <div class="achievement-icon-wrapper silver">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="7"></circle>
+              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+            </svg>
+          </div>
+          <div class="achievement-content">
+            <h3 class="achievement-title">NPTEL – Elite + Silver Certificate</h3>
+            <p class="achievement-description">
+              Blockchain and its Applications (<strong>83%, Top 2%</strong>) and Getting Started with Competitive Programming (<strong>75%</strong>).
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. DSA Problem Solving -->
+        <div class="achievement-card glass-panel reveal">
+          <div class="achievement-icon-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <div class="achievement-content">
+            <h3 class="achievement-title">200+ LeetCode DSA Problems Solved</h3>
+            <p class="achievement-description">
+              Strong problem-solving foundations across Arrays, Trees, Graphs, Dynamic Programming, Stacks, Queues, and Linked Lists.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4. Academic Excellence -->
+        <div class="achievement-card glass-panel reveal">
+          <div class="achievement-icon-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+          </div>
+          <div class="achievement-content">
+            <h3 class="achievement-title">Academic Distinction</h3>
+            <p class="achievement-description">
+              Maintained CGPA <strong>9.03 / 10</strong> in B.Tech Computer Science and Engineering at Indian Institute of Information Technology, Manipur.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section-padding container">
+      <div class="section-header reveal">
+        <span class="section-tag">Academic Foundation</span>
+        <h2 class="section-title">Education</h2>
+        <p class="section-subtitle">Formal degree program in Computer Science and Engineering with advanced coursework in systems, algorithms, and networks.</p>
+      </div>
+
+      <article class="education-card glass-panel reveal">
+        <div class="education-header">
+          <div class="education-title-wrapper">
+            <div class="education-logo-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="education-institution">Indian Institute of Information Technology, Manipur</h3>
+              <p class="education-degree">B.Tech in Computer Science and Engineering</p>
+            </div>
+          </div>
+
+          <div class="education-meta">
+            <span class="education-period">2023 &ndash; 2027</span>
+            <span class="cgpa-highlight">CGPA: 9.03 / 10</span>
+          </div>
+        </div>
+
+        <div class="coursework-section">
+          <div class="coursework-label">Relevant Coursework</div>
+          <div class="coursework-tags">
+            <span class="skill-pill">Data Structures &amp; Algorithms</span>
+            <span class="skill-pill">Operating Systems</span>
+            <span class="skill-pill">Database Management Systems (DBMS)</span>
+            <span class="skill-pill">Object-Oriented Programming (OOP)</span>
+            <span class="skill-pill">Software Engineering</span>
+            <span class="skill-pill">Computer Networks</span>
+            <span class="skill-pill">Compiler Design</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Dedicated Resume / CV PDF Section -->
+    <section id="resume" class="section-padding container">
+      <div class="section-header reveal">
+        <span class="section-tag">Document Center</span>
+        <h2 class="section-title">Curriculum Vitae (PDF)</h2>
+        <p class="section-subtitle">Preview my official single-page LaTeX resume formatted for software engineering and backend systems roles, or download it for offline review.</p>
+      </div>
+
+      <div class="resume-section-card glass-panel reveal">
+        <div class="resume-toolbar">
+          <div class="resume-toolbar-info">
+            <h3>Arjeet Singh – Official Resume</h3>
+            <p>One-page CV &middot; Updated July 2026 &middot; LaTeX PDF format</p>
+          </div>
+
+          <div class="resume-action-buttons">
+            <a href="cv.pdf" download="Arjeet_Singh_CV.pdf" class="btn btn-primary" aria-label="Download Resume PDF">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download CV (PDF)</span>
+            </a>
+
+            <a href="cv.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline" aria-label="Open Resume PDF in new tab">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+              <span>Open PDF in New Tab</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pdf-preview-container">
+          <div class="pdf-window-header">
+            <div class="window-dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <span class="window-title">cv.pdf &mdash; Arjeet Singh Curriculum Vitae</span>
+            <div style="width: 40px;"></div>
+          </div>
+
+          <iframe src="cv.pdf#toolbar=0&navpanes=0" class="pdf-frame" title="Arjeet Singh Resume PDF Viewer">
+            <div class="pdf-fallback">
+              <p>Your browser does not support inline PDF previews.</p>
+              <p><a href="cv.pdf" download="Arjeet_Singh_CV.pdf">Click here to download my resume PDF directly</a>.</p>
+            </div>
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Me Section -->
+    <section id="contact" class="section-padding container">
+      <div class="section-header reveal">
+        <span class="section-tag">Let&apos;s Connect</span>
+        <h2 class="section-title">Get in Touch</h2>
+        <p class="section-subtitle">Open to software engineering internship opportunities, research collaborations, or technical discussions. Reach out via email or connect on LinkedIn.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Direct Contact Info Card -->
+        <div class="contact-info-card glass-panel reveal">
+          <div class="contact-header">
+            <h3>Contact Details</h3>
+            <p>Direct communication channels for recruiters and engineering managers.</p>
+          </div>
+
+          <div class="contact-details-list">
+            <!-- Email -->
+            <div class="contact-item">
+              <div class="contact-item-left">
+                <div class="contact-item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <div class="contact-item-text">
+                  <span class="contact-label">Email</span>
+                  <a href="mailto:arjeet008.gzp@gmail.com" class="contact-value">arjeet008.gzp@gmail.com</a>
+                </div>
+              </div>
+              <button class="copy-btn" id="copy-email-btn" aria-label="Copy Email Address to clipboard">
+                Copy
+              </button>
+            </div>
+
+            <!-- Phone -->
+            <div class="contact-item">
+              <div class="contact-item-left">
+                <div class="contact-item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <div class="contact-item-text">
+                  <span class="contact-label">Phone</span>
+                  <a href="tel:+919696356774" class="contact-value">+91-9696356774</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Location -->
+            <div class="contact-item">
+              <div class="contact-item-left">
+                <div class="contact-item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div class="contact-item-text">
+                  <span class="contact-label">Location</span>
+                  <span class="contact-value">Imphal, India</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Networks Card -->
+        <div class="social-profiles-card glass-panel reveal">
+          <h3>Professional Networks</h3>
+          <div class="social-buttons-list">
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/arjeet-singh-2470a8344" target="_blank" rel="noopener noreferrer" class="social-btn-card">
+              <div class="social-btn-left">
+                <div class="social-icon-wrapper">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                </div>
+                <span>LinkedIn Profile</span>
+              </div>
+              <svg class="social-arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+
+            <!-- GitHub -->
+            <a href="https://github.com/rajeetvk" target="_blank" rel="noopener noreferrer" class="social-btn-card">
+              <div class="social-btn-left">
+                <div class="social-icon-wrapper">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                </div>
+                <span>GitHub Profile</span>
+              </div>
+              <svg class="social-arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+
+            <!-- LeetCode -->
+            <a href="https://leetcode.com/u/rajeetvk/" target="_blank" rel="noopener noreferrer" class="social-btn-card">
+              <div class="social-btn-left">
+                <div class="social-icon-wrapper">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </div>
+                <span>LeetCode Profile</span>
+              </div>
+              <svg class="social-arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+
+            <!-- Resume Download -->
+            <a href="cv.pdf" download="Arjeet_Singh_CV.pdf" class="social-btn-card">
+              <div class="social-btn-left">
+                <div class="social-icon-wrapper">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                </div>
+                <span>Download CV PDF</span>
+              </div>
+              <svg class="social-arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p class="footer-text">&copy; 2026 Arjeet Singh. Built with systems precision &amp; modern aesthetics.</p>
+      <div class="footer-links">
+        <a href="#about" class="footer-link">About</a>
+        <a href="#skills" class="footer-link">Skills</a>
+        <a href="#projects" class="footer-link">Projects</a>
+        <a href="#resume" class="footer-link">Resume PDF</a>
+        <a href="https://github.com/rajeetvk" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+        <a href="https://www.linkedin.com/in/arjeet-singh-2470a8344" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
       </div>
     </div>
-  </section>
+  </footer>
 
-  <hr class="divider">
-
-  <section id="contact">
-    <p class="section-label">Say hello</p>
-    <h2>Get in Touch</h2>
-    <p style="color: var(--muted); max-width: 420px; margin: 0 auto 0.5rem;">Open to internship opportunities in
-      software engineering and ML. Feel free to reach out!</p>
-    <div class="contact-links">
-      <a class="btn btn-primary" href="mailto:arjeet008.gzp@gmail.com">arjeet008.gzp@gmail.com</a>
-      <a class="btn btn-outline" href="https://github.com/rajeetvk" target="_blank" rel="noopener noreferrer">GitHub
-        &#8599;</a>
-      <a class="btn btn-outline" href="https://leetcode.com/u/rajeetvk/" target="_blank"
-        rel="noopener noreferrer">LeetCode &#8599;</a>
+  <!-- Toast Notification Container -->
+  <div class="toast-container" aria-live="polite" aria-atomic="true">
+    <div class="toast" id="toast">
+      <svg class="toast-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+      <span id="toast-message">Copied to clipboard!</span>
     </div>
-    <p style="margin-top: 1.25rem; color: var(--muted); font-size: 0.85rem;">&#128205; Imphal, India
-      &nbsp;&middot;&nbsp; +91-9696356774</p>
-  </section>
+  </div>
 
-  <footer>Built by Arjeet Singh &middot; 2025</footer>
-
+  <!-- JavaScript -->
+  <script src="script.js"></script>
 </body>
-
 </html>
