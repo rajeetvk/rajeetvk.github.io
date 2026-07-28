@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast('Downloading ' + fileName + '...');
 
       try {
-        const response = await fetch(fileUrl, { mode: 'cors' });
+        const response = await fetch(fileUrl, { mode: 'cors', cache: 'no-cache' });
         if (!response.ok) throw new Error('Network response was not ok');
         const blob = await response.blob();
         const blobUrl = window.URL.createObjectURL(blob);
