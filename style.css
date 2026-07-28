@@ -689,6 +689,27 @@ svg {
   height: 16px;
 }
 
+.project-links-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.live-demo-btn {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18) 0%, rgba(56, 189, 248, 0.18) 100%);
+  color: #34d399 !important;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.live-demo-btn:hover {
+  background: linear-gradient(135deg, #10b981 0%, #0284c7 100%);
+  color: #ffffff !important;
+  border-color: #10b981;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
+  transform: translateY(-2px);
+}
+
 .project-bullets {
   display: flex;
   flex-direction: column;
