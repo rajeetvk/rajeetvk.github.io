@@ -105,7 +105,47 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 3000);
   }
 
-  // 5. Smooth scrolling for internal anchor links
+  // 5. Force automatic download for CV/Resume PDF links (prevents default browser PDF viewer opening)
+  const downloadLinks = document.querySelectorAll('a[download]');
+  downloadLinks.forEach(link => {
+    link.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const fileUrl = link.getAttribute('href');
+      const fileName = link.getAttribute('download') || 'Arjeet_Singh_CV.pdf';
+
+      showToast('Downloading ' + fileName + '...');
+
+      try {
+        const response = await fetch(fileUrl, { mode: 'cors' });
+        if (!response.ok) throw new Error('Network response was not ok');
+        const blob = await response.blob();
+        const blobUrl = window.URL.createObjectURL(blob);
+
+        const tempLink = document.createElement('a');
+        tempLink.style.display = 'none';
+        tempLink.href = blobUrl;
+        tempLink.download = fileName;
+        document.body.appendChild(tempLink);
+        tempLink.click();
+
+        setTimeout(() => {
+          document.body.removeChild(tempLink);
+          window.URL.revokeObjectURL(blobUrl);
+        }, 150);
+      } catch (err) {
+        // Fallback for file:// protocol or direct navigation
+        const tempLink = document.createElement('a');
+        tempLink.href = fileUrl;
+        tempLink.setAttribute('download', fileName);
+        tempLink.setAttribute('target', '_blank');
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        document.body.removeChild(tempLink);
+      }
+    });
+  });
+
+  // 6. Smooth scrolling for internal anchor links
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       const targetId = this.getAttribute('href');
@@ -122,3 +162,4 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
