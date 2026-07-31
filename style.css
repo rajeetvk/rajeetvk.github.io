@@ -48,6 +48,92 @@
   --radius-xl: 24px;
 }
 
+[data-theme="light"] {
+  /* Light Color Palette */
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --bg-surface: rgba(255, 255, 255, 0.85);
+  --bg-surface-hover: rgba(241, 245, 249, 0.95);
+  --bg-card: rgba(255, 255, 255, 0.9);
+  
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-subtle: #64748b;
+  
+  --accent-blue: #2563eb;
+  --accent-cyan: #0284c7;
+  --accent-indigo: #4f46e5;
+  --accent-violet: #7c3aed;
+  --accent-emerald: #059669;
+  --accent-amber: #d97706;
+
+  --border-light: rgba(15, 23, 42, 0.12);
+  --border-hover: rgba(2, 132, 199, 0.35);
+  --border-active: rgba(79, 70, 229, 0.5);
+  
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
+  --shadow-glow: 0 0 25px rgba(2, 132, 199, 0.1);
+}
+
+[data-theme="light"] .glow-orb {
+  opacity: 0.15;
+  filter: blur(140px);
+}
+
+[data-theme="light"] .header.scrolled {
+  background: rgba(248, 250, 252, 0.9);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .glass-panel {
+  background: var(--bg-surface);
+  border-color: var(--border-light);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+[data-theme="light"] .skill-pill,
+[data-theme="light"] .tech-tag {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.2);
+  color: var(--accent-blue);
+}
+
+[data-theme="light"] .badge-pill {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.2);
+  color: #1e3a8a;
+}
+
+[data-theme="light"] .stat-card {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: var(--border-light);
+}
+
+[data-theme="light"] .stat-card:hover {
+  background: #ffffff;
+}
+
+[data-theme="light"] .education-period {
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] .pdf-preview-container {
+  background: #ffffff;
+  border-color: var(--border-light);
+}
+
+[data-theme="light"] .pdf-window-header {
+  background: rgba(241, 245, 249, 0.9);
+}
+
+[data-theme="light"] .contact-item {
+  background: rgba(255, 255, 255, 0.7);
+}
+
 /* ==========================================================================
    CSS Reset & Base Styles
    ========================================================================== */
@@ -303,6 +389,48 @@ svg {
   stroke-width: 2px;
 }
 
+/* Theme Toggle Button */
+.theme-toggle-btn {
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  transform: translateY(-2px);
+}
+
+.sun-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.moon-icon {
+  display: none;
+  width: 18px;
+  height: 18px;
+}
+
+[data-theme="light"] .sun-icon {
+  display: none;
+}
+
+[data-theme="light"] .moon-icon {
+  display: block;
+}
+
 /* ==========================================================================
    Navigation Bar
    ========================================================================== */
@@ -334,22 +462,8 @@ svg {
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 1.25rem;
-  color: #ffffff;
+  color: var(--text-primary);
   letter-spacing: -0.02em;
-}
-
-.brand-symbol {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-violet));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 0.9rem;
-  color: #ffffff;
-  box-shadow: 0 2px 10px rgba(59, 130, 246, 0.4);
 }
 
 .nav-menu {
@@ -368,7 +482,7 @@ svg {
 
 .nav-link:hover,
 .nav-link.active {
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .nav-link::after {
@@ -433,7 +547,7 @@ svg {
   line-height: 1.1;
   letter-spacing: -0.03em;
   margin-bottom: 0.75rem;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .hero-subtitle {
@@ -487,7 +601,7 @@ svg {
   font-family: var(--font-heading);
   font-size: 1.85rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
   line-height: 1.2;
   margin-bottom: 0.25rem;
 }
@@ -527,7 +641,7 @@ svg {
   font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--text-primary);
   margin-bottom: 1rem;
 }
 
@@ -580,7 +694,7 @@ svg {
   font-family: var(--font-heading);
   font-size: 1.15rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .skill-tags-wrapper {
@@ -602,7 +716,7 @@ svg {
 
 .skill-pill:hover {
   background: rgba(56, 189, 248, 0.12);
-  color: #ffffff;
+  color: var(--text-primary);
   border-color: rgba(56, 189, 248, 0.3);
 }
 
@@ -660,7 +774,7 @@ svg {
   font-family: var(--font-heading);
   font-size: 1.55rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .project-link-btn {
@@ -813,7 +927,7 @@ svg {
   font-family: var(--font-heading);
   font-size: 1.1rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .achievement-description {
@@ -874,7 +988,7 @@ svg {
   font-family: var(--font-heading);
   font-size: 1.4rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .education-degree {
@@ -951,7 +1065,7 @@ svg {
   font-family: var(--font-heading);
   font-size: 1.4rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
   margin-bottom: 0.35rem;
 }
 
@@ -1049,7 +1163,7 @@ svg {
   font-family: var(--font-heading);
   font-size: 1.5rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
   margin-bottom: 0.5rem;
 }
 
@@ -1150,7 +1264,7 @@ svg {
   font-family: var(--font-heading);
   font-size: 1.35rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .social-buttons-list {
@@ -1191,14 +1305,14 @@ svg {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .social-btn-left span {
   font-family: var(--font-heading);
   font-size: 1.05rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .social-arrow-icon {

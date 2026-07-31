@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arjeet Singh | Software Engineer &amp; Systems Architect – Portfolio &amp; CV</title>
-  <meta name="description" content="Official portfolio and curriculum vitae of Arjeet Singh, B.Tech CSE student at IIIT Manipur (CGPA 9.03). Specializing in backend systems architecture (C++, Node.js, TCP/IP), database engines, and full-stack development.">
+  <title>Arjeet Singh | Software Engineer &amp; Backend Developer</title>
+  <meta name="description" content="Portfolio of Arjeet Singh, B.Tech CSE student at IIIT Manipur (CGPA 9.03/10). Experienced in backend development, systems programming (C++, Node.js), and full-stack applications.">
   <meta name="author" content="Arjeet Singh">
   <meta name="keywords" content="Arjeet Singh, Software Engineer, Systems Architecture, C++, Node.js, React, Redis, Database Engine, IIIT Manipur, Full-Stack Developer, LeetCode, Portfolio, Resume">
 
@@ -19,6 +19,12 @@
 
   <!-- Main CSS -->
   <link rel="stylesheet" href="style.css?v=300plus">
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
 </head>
 <body>
 
@@ -33,7 +39,6 @@
   <header class="header" id="header">
     <div class="container navbar">
       <a href="#about" class="brand-link" aria-label="Arjeet Singh - Back to Home">
-        <div class="brand-symbol">AS</div>
         <span>Arjeet Singh</span>
       </a>
 
@@ -50,6 +55,24 @@
       </nav>
 
       <div class="nav-actions">
+        <!-- Theme Toggle Button -->
+        <button type="button" class="btn-icon theme-toggle-btn" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle Theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
         <!-- LinkedIn Profile Button -->
         <a href="https://www.linkedin.com/in/arjeet-singh-2470a8344" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="LinkedIn Profile" title="LinkedIn Profile">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -112,11 +135,11 @@
 
         <h1 class="hero-title" id="hero-title">Arjeet Singh</h1>
         <div class="hero-subtitle">
-          Software Engineer &amp; <span class="text-gradient">Backend Systems Architect</span>
+          Software Engineer &amp; <span class="text-gradient">Backend Developer</span>
         </div>
 
         <p class="hero-description">
-          Third-year B.Tech Computer Science and Engineering student at <strong>IIIT Manipur</strong> (CGPA <strong>9.03</strong>) seeking software engineering internships. Experienced in designing high-performance backend systems architecture (C++, Node.js, TCP/IP) and scalable full-stack applications (React, Express, PostgreSQL, Redis). Strong algorithmic problem-solver with <strong>300+ LeetCode solutions</strong> and multiple <strong>NPTEL Elite certifications</strong>.
+          Third-year B.Tech Computer Science and Engineering student at <strong>IIIT Manipur</strong> (CGPA <strong>9.03/10</strong>). Interested in backend development, systems programming (C++, Node.js, TCP/IP), and full-stack web applications (React, Express, PostgreSQL, Redis). Active problem solver with <strong>300+ LeetCode solutions</strong> and multiple <strong>NPTEL Elite certifications</strong>.
         </p>
 
         <div class="hero-buttons">
@@ -192,9 +215,9 @@
     <!-- Technical Skills Section -->
     <section id="skills" class="section-padding container">
       <div class="section-header reveal">
-        <span class="section-tag">Technical Arsenal</span>
+        <span class="section-tag">Expertise</span>
         <h2 class="section-title">Technical Skills</h2>
-        <p class="section-subtitle">Core proficiency across backend systems engineering, full-stack frameworks, database architecture, and computer science fundamentals.</p>
+        <p class="section-subtitle">Languages, frameworks, and tools I use across systems programming, backend servers, and web applications.</p>
       </div>
 
       <div class="skills-grid">
@@ -320,9 +343,9 @@
     <!-- Featured Projects Section -->
     <section id="projects" class="section-padding container">
       <div class="section-header reveal">
-        <span class="section-tag">Systems &amp; Applications</span>
+        <span class="section-tag">Projects</span>
         <h2 class="section-title">Featured Projects</h2>
-        <p class="section-subtitle">Production-ready systems engineering projects, custom database engines, distributed real-time messaging, and low-latency algorithmic engines.</p>
+        <p class="section-subtitle">A collection of systems engineering, database, and web applications I have built from scratch.</p>
       </div>
 
       <div class="projects-grid">
@@ -347,13 +370,13 @@
 
           <ul class="project-bullets">
             <li class="project-bullet-item">
-              Engineered a custom in-memory key-value database engine, replicating <strong>Redis architecture</strong> with a raw TCP server and binary-safe RESP parser.
+              Built a custom in-memory key-value database in C++ inspired by <strong>Redis</strong>, featuring a raw TCP server and a binary-safe RESP parser.
             </li>
             <li class="project-bullet-item">
-              Achieved strict <strong>O(1) time complexity</strong> for all core operations by fusing a Hash Map with a Doubly Linked List for LRU cache eviction.
+              Implemented an LRU cache eviction mechanism combining a Hash Map with a Doubly Linked List to maintain <strong>O(1) lookup and eviction</strong>.
             </li>
             <li class="project-bullet-item">
-              Implemented Lazy Expiration (TTL) via Unix timestamps and a <strong>Write-Ahead Logging (AOF)</strong> persistence layer for <strong>100% data recovery</strong> upon server crash.
+              Added lazy key expiration (TTL) and a <strong>Write-Ahead Logging (AOF)</strong> persistence layer for reliable data recovery after server restarts.
             </li>
           </ul>
 
@@ -397,10 +420,10 @@
 
           <ul class="project-bullets">
             <li class="project-bullet-item">
-              Engineered a highly-concurrent Node.js backend with Socket.io and Serverless PostgreSQL, isolating network traffic via Socket Rooms to implement secure global and private direct messaging.
+              Built a real-time chat backend in Node.js and Socket.io with serverless PostgreSQL, using socket rooms for global and private direct messaging.
             </li>
             <li class="project-bullet-item">
-              Secured WebSockets using custom <strong>JWT handshake validation</strong> and optimized state management by utilizing in-memory Maps, achieving <strong>O(1) time complexity</strong> for active user tracking.
+              Secured WebSocket connections with custom <strong>JWT authentication</strong> and tracked active users in memory with <strong>O(1) lookups</strong>.
             </li>
           </ul>
 
@@ -443,10 +466,10 @@
 
           <ul class="project-bullets">
             <li class="project-bullet-item">
-              Engineered a scalable MVC backend to scrape <strong>20 jobs/min</strong>, triggering email notifications via a Redis-backed BullMQ queue to reduce main-thread blocking by <strong>100%</strong>.
+              Created an MVC backend that scrapes job postings and queues email notifications through a Redis-backed <strong>BullMQ</strong> worker.
             </li>
             <li class="project-bullet-item">
-              Implemented stateless JWT authentication with secure password resets, and containerized the full-stack application via <strong>Docker</strong> for 24/7 deployment on Render.
+              Implemented stateless JWT auth with password reset flows, and containerized the application with <strong>Docker</strong> for Render deployment.
             </li>
           </ul>
 
@@ -490,10 +513,10 @@
 
           <ul class="project-bullets">
             <li class="project-bullet-item">
-              Built a native C++ scheduling engine that reduced computation time by <strong>&sim;65%</strong>, implementing <strong>6 CPU algorithms</strong> (FCFS, SJF, Round Robin, etc.) with dynamic metric computation.
+              Built a native C++ scheduling engine implementing <strong>6 CPU algorithms</strong> (FCFS, SJF, Round Robin, etc.) with real-time metric calculation.
             </li>
             <li class="project-bullet-item">
-              Developed a React/Node.js full-stack interface to render interactive Gantt Charts and visualize CPU utilization metrics.
+              Developed a React and Node.js full-stack interface to render interactive Gantt charts and visualize scheduling performance.
             </li>
           </ul>
 
@@ -511,9 +534,9 @@
     <!-- Achievements & Certifications Section -->
     <section id="achievements" class="section-padding container">
       <div class="section-header reveal">
-        <span class="section-tag">Recognition &amp; Honors</span>
+        <span class="section-tag">Milestones</span>
         <h2 class="section-title">Achievements &amp; Certifications</h2>
-        <p class="section-subtitle">National-level NPTEL certifications, competitive programming statistics, and academic excellence awards.</p>
+        <p class="section-subtitle">NPTEL certifications, problem-solving stats, and academic highlights.</p>
       </div>
 
       <div class="achievements-grid">
@@ -586,9 +609,9 @@
     <!-- Education Section -->
     <section id="education" class="section-padding container">
       <div class="section-header reveal">
-        <span class="section-tag">Academic Foundation</span>
+        <span class="section-tag">Background</span>
         <h2 class="section-title">Education</h2>
-        <p class="section-subtitle">Formal degree program in Computer Science and Engineering with advanced coursework in systems, algorithms, and networks.</p>
+        <p class="section-subtitle">B.Tech in Computer Science and Engineering at IIIT Manipur.</p>
       </div>
 
       <article class="education-card glass-panel reveal">
@@ -630,9 +653,9 @@
     <!-- Dedicated Resume / CV PDF Section -->
     <section id="resume" class="section-padding container">
       <div class="section-header reveal">
-        <span class="section-tag">Document Center</span>
+        <span class="section-tag">Resume</span>
         <h2 class="section-title">Curriculum Vitae (PDF)</h2>
-        <p class="section-subtitle">Preview my official single-page LaTeX resume formatted for software engineering and backend systems roles, or download it for offline review.</p>
+        <p class="section-subtitle">View my single-page LaTeX resume below or download a copy.</p>
       </div>
 
       <div class="resume-section-card glass-panel reveal">
@@ -687,9 +710,9 @@
     <!-- Contact Me Section -->
     <section id="contact" class="section-padding container">
       <div class="section-header reveal">
-        <span class="section-tag">Let&apos;s Connect</span>
+        <span class="section-tag">Contact</span>
         <h2 class="section-title">Get in Touch</h2>
-        <p class="section-subtitle">Open to software engineering internship opportunities, research collaborations, or technical discussions. Reach out via email or connect on LinkedIn.</p>
+        <p class="section-subtitle">Open to software engineering internships and technical discussions. Feel free to reach out via email or LinkedIn.</p>
       </div>
 
       <div class="contact-grid">
@@ -697,7 +720,7 @@
         <div class="contact-info-card glass-panel reveal">
           <div class="contact-header">
             <h3>Contact Details</h3>
-            <p>Direct communication channels for recruiters and engineering managers.</p>
+            <p>Feel free to reach out via email or phone.</p>
           </div>
 
           <div class="contact-details-list">
